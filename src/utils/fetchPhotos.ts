@@ -20,7 +20,7 @@ export const dynamic = 'force-static'
 캐시하지 않고 매번 원본 서버에서 새로운 데이터를 가져옴 (Dynamic SSR)
 실시간 데이터
 cache: 'no-store'
-export const dynamic = 'forcedynamic'
+export const dynamic = 'force-dynamic'
 👉 항상 새로운 요청과 새로운 데이터 (실시간성 보장)
 👉 성능이 떨어질 수 있음
 
