@@ -2,7 +2,7 @@ function Layout({children}:{children:React.ReactNode}) {
   return (
     <div>
       <p
-        className="bg-fuchsia-500 text-center px-2 rounded m-2"
+        className="bg-fuchsia-500 text-center py-2 rounded m-2 text-xs"
       >🖼️ Lorem Picsum 🖼️</p>
       {children}
     </div>
@@ -10,5 +10,3 @@ function Layout({children}:{children:React.ReactNode}) {
 }
 
 export default Layout
-
-

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-
+import SmoothScrollerProvider from "@/provider/SmoothScrollerProvider";
+import QueryProvider from "@/provider/QueryProvider";
+ 
 
 export const metadata: Metadata = {
   title: "Triangle",
@@ -10,10 +12,10 @@ export const metadata: Metadata = {
 
   openGraph:{
     title: 'Triangle',
-    description: '다양한 작가 다양한 사진',
+    description: "다양한 작가 다양한 사진",
     url: 'https://kindtiger.com',
-    type: 'website',
-    siteName: 'Triangle',
+    type:'website',
+    siteName:'Triangle',
     images:[
       {
         url:'https://img.com/og-image.png',
@@ -22,10 +24,10 @@ export const metadata: Metadata = {
         alt:'Triangle 사이트 이미지'
       }
     ],
-    locale: "ko_KR"
+    locale:"ko_KR"
   },
   twitter:{
-    title: 'Triangle',
+    title:'Triangle',
     description: "다양한 작가 다양한 사진",
   }
 };
@@ -35,16 +37,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  
   return (
     <html lang="ko-KR">
-      <body className={`antialiased`}>
-        <div className="flex flex-col h-screen">
+      <body className='antialiased'>
+        <SmoothScrollerProvider>
           <Header />
           <main className="flex-1">
-            {children}
-          </main> 
+            <QueryProvider>
+              {children}
+            </QueryProvider>
+          </main>
           <Footer />
-        </div>
+        </SmoothScrollerProvider>
       </body>
     </html>
   );
